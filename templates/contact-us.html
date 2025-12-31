@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}PowerSphere - Contact {% endblock %}
+
+{% block content %}
+
+			<div role="main" class="main">
+<section class="page-header bg-color-tertiary custom-page-header page-header-modern page-header-background page-header-background-sm parallax mt-0" data-plugin-parallax data-plugin-options="{'speed': 1.2}" data-image-src="{% static 'images/page-header-aboutus.jpg' %}">
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12 align-self-center">
+				<ul class="breadcrumb custom-breadcrumb d-block text-center text-4">
+					<li><a href="{% url 'home' %}">Home</a></li>
+					<li class="active">Contact Us</li>
+				</ul>
+			</div>
+			<div class="col-md-12 align-self-center p-static text-center mt-2">
+				<h1 class="font-weight-bold text-color-secondary text-11">Contact Us</h1>
+			</div>
+		</div>
+	</div>
+</section>
+
+				<div class="container container-xl-custom pt-5">
+					<div class="row">
+						<div class="col">
+							<p class="mb-1">GET IN TOUCH</p>
+							<h3 class="text-secondary font-weight-bold text-capitalize text-7 mb-3">Send Us a Message</h3>
+						</div>
+					</div>
+					<div class="row pb-4">
+						<div class="col-lg-7 pb-5">
+
+							<p>
+								If you require support with protection engineering, commissioning or testing of critical power systems, our engineers are ready to help.<br>
+								Use the form below to contact us and we’ll respond promptly.
+							</p>
+							{% if messages %}
+								{% for message in messages %}
+									<div class="contact-form-success alert alert-success mt-4">
+										<strong>Success!</strong> {{ message }}
+									</div>
+								{% endfor %}
+							{% endif %}
+							
+							{% if form.non_field_errors %}
+								<div class="contact-form-error alert alert-danger mt-4">
+									<strong>Error!</strong> 
+									<ul>
+										{% for error in form.non_field_errors %}
+											<li>{{ error }}</li>
+										{% endfor %}
+									</ul>
+								</div>
+							{% endif %}
+
+							<form class="custom-form-style-1" method="POST">
+								{% csrf_token %}
+								
+								<div class="row">
+									<div class="form-group col">
+										{{ form.fullname }}
+										{{ form.fullname.errors }}
+									</div>
+								</div>
+								<div class="row">
+									<div class="form-group col">
+										{{ form.email }}
+										{{ form.email.errors }}
+									</div>
+								</div>
+								<div class="row">
+									<div class="form-group col">
+										{{ form.phone }}
+										{{ form.phone.errors }}
+									</div>
+								</div>
+								<div class="row">
+									<div class="form-group col">
+										{{ form.subject }}
+										{{ form.subject.errors }}
+									</div>
+								</div>
+								<div class="row">
+									<div class="form-group col">
+										{{ form.message }}
+										{{ form.message.errors }}
+									</div>
+								</div>
+								<div class="row">
+									<div class="form-group col">
+										<input type="submit" value="SEND MESSAGE" class="btn btn-outline btn-primary rounded-0 py-3 px-5 font-weight-semibold">
+									</div>
+								</div>
+							</form>
+
+						</div>
+						<div class="col-lg-5">
+							<div class="custom-card-style-2 card-contact-us mb-5">
+								<div class="m-4">
+									<div class="row flex-column px-5 pt-3 pb-4">
+										<div class="row px-3 mb-3">
+											<h3 class="text-secondary font-weight-bold text-capitalize my-3">Contact Info</h3>
+											<p>Get in touch with our engineering team to discuss protection, commissioning and testing support for mission-critical power systems.</p>
+										</div>
+										<div class="row px-lg-3 pb-2 align-items-center">
+											<div class="col-2 col-lg-1 px-1 text-center">
+												<i class="fas fa-map-marker-alt text-8 text-secondary"></i>
+											</div>
+											<div class="col-10 col-lg-11">
+												<h4 class="text-secondary font-weight-bold text-capitalize mb-0">Adress</h4>
+												<p class="mb-0">Head Office (UK): United Kingdom</p>
+												<p class="mb-0">Africa Operations: Nigeria</p>
+											</div>
+										</div>
+										<hr class="my-3 opacity-5">
+										<div class="row px-lg-3 py-2 align-items-center">
+											<div class="col-2 col-lg-1 px-1 text-center">
+												<i class="fas fa-mobile-alt text-8 text-secondary"></i>
+											</div>
+											<div class="col-10 col-lg-11">
+												<h4 class="text-secondary font-weight-bold text-capitalize mb-0">Phone Number</h4>
+												<p class="mb-0"><a href="#" class="text-color-default">(+44) 738-679-3054</a></p>
+												<p class="mb-0"><a href="#" class="text-color-default">(+234) 816-726-4179</a></p>
+											</div>
+										</div>
+										<hr class="my-3 opacity-5">
+										<div class="row px-lg-3 py-2 align-items-center">
+											<div class="col-2 col-lg-1 px-1 text-center">
+												<i class="far fa-envelope text-7 text-secondary"></i>
+											</div>
+											<div class="col-10 col-lg-11">
+												<h4 class="text-secondary font-weight-bold text-capitalize mb-0">E-mail Address</h4>
+												<p class="mb-0"><a class="px-0 text-default" href="mailto:info@powersphereengineering.com">info@powersphereengineering.com</a></p>
+											</div>
+										</div>
+										<hr class="my-3 opacity-5">
+										<div class="row px-lg-3 pt-2 align-items-center">
+											<div class="col-2 col-lg-1 px-1 text-center">
+												<i class="far fa-calendar-alt text-7 text-secondary"></i>
+											</div>
+											<div class="col-10 col-lg-11">
+												<h4 class="text-secondary font-weight-bold text-capitalize mb-0">Working days/Hours</h4>
+												<p class="mb-1">Mon - Sat / 9:00AM - 6:00PM</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Google Maps - Go to the bottom of the page to change settings and map location. -->
+				<!--<div id="googlemaps" class="google-map custom-map">
+					
+				</div>-->
+
+			</div>
+{% endblock %}
